@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "json": {
+      "()": "pythonjsonlogger.jsonlogger.JsonFormatter",
+      "format": "%(asctime)s %(levelname)s %(name)s %(message)s %(correlation_id)s",
+      "rename_fields": {
+        "asctime": "timestamp",
+        "levelname": "level",
+        "name": "logger",
+        "message": "message",
+        "correlation_id": "correlationId"
+      }
+    }
+  },
+  "filters": {
+    "correlation": {
+      "()": "app.logging_config.CorrelationIdFilter"
+    }
+  },
+  "handlers": {
+    "default": {
+      "class": "logging.StreamHandler",
+      "formatter": "json",
+      "filters": ["correlation"],
+      "stream": "ext://sys.stdout"
+    }
+  },
+  "root": {
+    "level": "INFO",
+    "handlers": ["default"]
+  },
+  "loggers": {
+    "uvicorn": {
+      "level": "INFO",
+      "handlers": ["default"],
+      "propagate": false
+    },
+    "uvicorn.access": {
+      "level": "INFO",
+      "handlers": ["default"],
+      "propagate": false
+    },
+    "uvicorn.error": {
+      "level": "INFO",
+      "handlers": ["default"],
+      "propagate": false
+    }
+  }
+}

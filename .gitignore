@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environment
+.venv/
+venv/
+
+# PyCharm
+.idea
+
+# Test output
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.pytest_cache/
+
+# Environment variable files
+.env
+.env.*
+
+# MyPy / Pyright / Ruff
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# VSCode
+.vscode/
+
+# Compiled or bundled files
+dist/
+build/
+*.egg-info/
+

@@ -1,0 +1,10 @@
+# Service core deps
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pytest==8.3.5
+httpx==0.28.1
+python-dotenv==1.1.0
+requests==2.32.3
+python-json-logger==3.3.0
+pycryptodome
+openai-agents==0.2.11
